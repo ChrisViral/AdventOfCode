@@ -22,7 +22,7 @@ public sealed class AdventOfCodeSetup()
         string cookie = $"session={this.settings.Cookie}";
 
         // Add HTTP Clients
-        services.AddRefitClient<IAdventOfCodeAPI>()
+        services.AddRefitGeneratedClient<IAdventOfCodeAPI>()
                 .ConfigureHttpClient(client =>
                  {
                      // Set address and headers
