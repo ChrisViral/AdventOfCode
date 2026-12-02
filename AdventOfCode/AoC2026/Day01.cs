@@ -15,8 +15,8 @@ public sealed class Day01 : ArraySolver<int>
     public override void Run()
     {
         int[] values = this.Data
-                           .GroupBy(v => v)
-                           .OrderBy(g => g.Count())
+                           .CountBy(v => v)
+                           .OrderBy(p => p.Value)
                            .Select(g => g.Key)
                            .ToArray();
 
