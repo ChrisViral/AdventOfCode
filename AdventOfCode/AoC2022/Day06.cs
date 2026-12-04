@@ -1,4 +1,5 @@
-﻿using Challenge.Collections;
+﻿using System;
+using Challenge.Collections;
 using Challenge.Solvers;
 using Challenge.Utils.Extensions.Ranges;
 
@@ -13,7 +14,7 @@ public sealed class Day06 : Solver<string>
     /// <summary>Character Counter</summary>
     private static readonly Counter<char> CharacterCounter = new(14);
 
-    /// <inheritdoc cref="Solver{T}.Run"/>
+    /// <inheritdoc />
     /// ReSharper disable once CognitiveComplexity
     public override void Run()
     {
@@ -35,7 +36,7 @@ public sealed class Day06 : Solver<string>
     private int FindUniqueSliceOfLength(int length)
     {
         int start = length - 1;
-        CharacterCounter.AddRange(this.Data[..start]);
+        CharacterCounter.AddRange(this.Data.AsSpan(0, start));
         foreach (int i in start..this.Data.Length)
         {
             CharacterCounter.Add(this.Data[i]);

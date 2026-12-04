@@ -10,19 +10,19 @@ on:
 
 jobs:
   build_and_test:
-    name: Build on .NET 10.0
+    name: Build on .NET 11.0
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout source
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v7
         with:
           submodules: recursive
 
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '11.0.x'
 
       - name: Restore dependencies
         run: dotnet restore

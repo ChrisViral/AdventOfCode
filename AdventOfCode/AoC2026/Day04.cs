@@ -14,6 +14,7 @@ public sealed class Day04 : ArraySolver<string>
     private static readonly Counter<char> Counter = new();
 
     /// <inheritdoc />
+    /// ReSharper disable once CognitiveComplexity
     public override void Run()
     {
         int totalInstructions = this.Data.Sum(b => GetMinInstructions(b));
